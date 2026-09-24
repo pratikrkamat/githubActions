@@ -13,6 +13,9 @@ on:
   schedule:
     - cron: "10 14 * * *"
 
+permissions:
+  contents: read
+
 jobs:
   Build:
     runs-on: ubuntu-latest
@@ -24,6 +27,16 @@ jobs:
       
       - name: maven build
         run: mvn install
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with: 
+          name: vprofile-app
+          path: target/*.war
+
+      - name: Notification if failed
+        if: failure()
+        run: echo ' BUILD FAILED CHECK LOGS'
 
 
   Testing:
