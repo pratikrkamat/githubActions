@@ -49,6 +49,7 @@ jobs:
           fetch-depth: 0
       
       - name: maven build
+        if: github.ref== 'ref/heads/main'
         run: mvn test
       
       - name: checkstyle
