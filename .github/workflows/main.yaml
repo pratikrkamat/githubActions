@@ -87,8 +87,8 @@ jobs:
     name: Build_and_publish
     runs-on: ubuntu-latest
     environment: githubSecurityDocker
-    needs: Build
-    if: github.ref=='ref/heads/main'
+    needs: [Build, Testing, Security_Scan]
+    if: github.ref=='refs/heads/main'
     steps:
       - name: Code checkout
         uses: actions/checkout@v4
